@@ -6,10 +6,10 @@
     <title>InterCity Notte 1955 拿坡里 → 陶爾米納 夜行臥鋪全攻略</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans TC & Inter -->
+    <!-- Google Fonts: Noto Sans TC & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -18,19 +18,24 @@
                 extend: {
                     colors: {
                         navy: {
-                            DEFAULT: '#0f2942',
-                            light: '#1b3f63',
-                            dark: '#091a2b'
+                            DEFAULT: '#0c2238',
+                            light: '#163858',
+                            dark: '#061320'
                         },
                         sicily: {
-                            DEFAULT: '#e07a5f',
-                            light: '#f09b84',
-                            dark: '#c45e43'
+                            DEFAULT: '#d96b4e',
+                            light: '#ee8e74',
+                            dark: '#b85035'
                         },
-                        cream: '#f8f9fa'
+                        sand: '#f6f4f0'
                     },
                     fontFamily: {
-                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif']
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 8px 30px -10px rgba(12, 34, 56, 0.08)',
+                        card: '0 4px 20px -4px rgba(12, 34, 56, 0.06)',
+                        glow: '0 10px 28px -6px rgba(217, 107, 78, 0.35)'
                     }
                 }
             }
@@ -38,69 +43,54 @@
     </script>
     <style>
         body {
-            background-color: #f8f9fa;
+            background-color: #f6f4f0;
             color: #1e293b;
+            background-image: radial-gradient(rgba(12, 34, 56, 0.035) 1px, transparent 1px);
+            background-size: 24px 24px;
         }
         /* 自訂捲軸 */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #efece6; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* 卡片平滑動態 */
+        .hover-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+        .hover-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -8px rgba(12, 34, 56, 0.12);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+
+        /* 票卡打孔缺口效果 */
+        .ticket-notch-l, .ticket-notch-r {
+            position: absolute;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #143350;
+            transform: translateY(-50%);
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-        /* 列印樣式最佳化 (A4 列印友善) */
-        @media print {
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-                font-size: 11pt;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-block {
-                display: block !important;
-            }
-            .tab-content {
-                display: block !important;
-                margin-bottom: 24px;
-                page-break-inside: avoid;
-            }
-            .print-section-title {
-                display: block !important;
-                border-bottom: 2px solid #0f2942;
-                padding-bottom: 6px;
-                margin-bottom: 14px;
-                color: #0f2942;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
-                box-shadow: none !important;
-            }
-            .border {
-                border-color: #cbd5e1 !important;
-            }
-        }
-        .print-section-title {
-            display: none;
+        .ticket-notch-l { left: -9px; }
+        .ticket-notch-r { right: -9px; }
+
+        /* 分頁與篩選按鈕狀態 */
+        .tab-btn {
+            transition: all 0.2s ease;
         }
         .tab-btn.active {
-            background-color: #0f2942;
+            background: linear-gradient(135deg, #0c2238, #1a4166);
             color: #ffffff;
-            border-color: #0f2942;
-            box-shadow: 0 4px 12px rgba(15, 41, 66, 0.2);
+            border-color: transparent;
+            box-shadow: 0 8px 20px -6px rgba(12, 34, 56, 0.4);
         }
         .filter-btn.active {
-            background-color: #e07a5f;
+            background-color: #d96b4e;
             color: #ffffff;
-            border-color: #e07a5f;
+            border-color: #d96b4e;
+            box-shadow: 0 4px 12px -2px rgba(217, 107, 78, 0.35);
         }
         .checklist-item input:checked + span {
             text-decoration: line-through;
@@ -110,27 +100,31 @@
             animation: fadeInOut 2.2s ease forwards;
         }
         @keyframes fadeInOut {
-            0% { opacity: 0; transform: translateY(10px); }
+            0% { opacity: 0; transform: translateY(14px); }
             15% { opacity: 1; transform: translateY(0); }
             85% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-10px); }
+            100% { opacity: 0; transform: translateY(-8px); }
         }
+
         /* Google Maps 容器與 InfoWindow 樣式 */
-        #interactiveMap {
-            z-index: 10;
+        #interactiveMap { z-index: 10; }
+        .gm-style .gm-style-iw-c {
+            border-radius: 18px !important;
+            padding: 14px 16px !important;
+            font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+            box-shadow: 0 12px 30px rgba(12, 34, 56, 0.18) !important;
         }
-        .gm-style .gm-style-iw-c { border-radius: 16px !important; padding: 12px 14px !important; font-family: "Noto Sans TC", Inter, sans-serif; }
         .gm-style .gm-style-iw-d { overflow: auto !important; }
         .custom-pin {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
             border-radius: 50% 50% 50% 0;
             transform: rotate(-45deg);
             border: 2.5px solid #ffffff;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
             transition: transform 0.2s ease;
         }
         .custom-pin i {
@@ -139,36 +133,67 @@
             font-size: 13px;
         }
         .custom-pin:hover {
-            transform: rotate(-45deg) scale(1.12);
+            transform: rotate(-45deg) scale(1.14);
         }
         .map-mode-btn.active {
-            background-color: #0f2942;
+            background-color: #0c2238;
             color: #ffffff;
-            border-color: #0f2942;
+            border-color: #0c2238;
         }
         .map-cat-btn.active {
-            background-color: #e07a5f;
+            background-color: #d96b4e;
             color: #ffffff;
-            border-color: #e07a5f;
+            border-color: #d96b4e;
         }
+
+        /* 列印樣式最佳化 (A4 列印友善) */
+        @media print {
+            body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+            }
+            .no-print { display: none !important; }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 24px;
+                page-break-inside: avoid;
+            }
+            .print-section-title {
+                display: block !important;
+                border-bottom: 2px solid #0c2238;
+                padding-bottom: 6px;
+                margin-bottom: 14px;
+                color: #0c2238;
+            }
+            .shadow-soft, .shadow-card, .shadow-glow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            .border, .border-2 { border-color: #cbd5e1 !important; }
+        }
+        .print-section-title { display: none; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-    <!-- 頂部導覽列 -->
-    <header class="bg-navy text-white sticky top-0 z-40 shadow-md no-print">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <!-- 頂部毛玻璃導覽列 -->
+    <header class="bg-navy/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-white/10 shadow-sm no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-sicily flex items-center justify-center shadow-sm">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sicily to-sicily-dark flex items-center justify-center shadow-glow">
                     <i class="fa-solid fa-train-subway text-white text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-sm sm:text-base leading-tight tracking-wide">InterCity Notte 1955</h1>
-                    <p class="text-[11px] sm:text-xs text-slate-300">拿坡里 → 陶爾米納 夜行臥鋪全攻略</p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-sm sm:text-base leading-tight tracking-wide">InterCity Notte 1955</h1>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-white/10 text-amber-200 border border-white/10">Trenitalia</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5">拿坡里 → 陶爾米納 夜行臥鋪全攻略</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl border border-white/20 transition cursor-pointer">
+                <button onclick="window.print()" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl border border-white/15 transition cursor-pointer">
                     <i class="fa-solid fa-print"></i>
                     <span class="hidden sm:inline">列印 / 存成 PDF</span>
                 </button>
@@ -179,96 +204,125 @@
     <!-- 主內容區 -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-        <!-- 1. 頁首總覽卡片 (Hero / Quick Summary) -->
-        <section class="bg-gradient-to-br from-navy via-navy-light to-[#163a5f] text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
-            <!-- 裝飾性背景元素 -->
-            <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-sicily/15 blur-2xl pointer-events-none"></div>
-            <div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
+        <!-- 1. Hero 總覽與仿火車票卡 -->
+        <section class="bg-gradient-to-br from-navy via-[#133252] to-[#0a1d30] text-white rounded-[2rem] p-6 sm:p-8 lg:p-9 shadow-xl relative overflow-hidden border border-white/10">
+            <!-- 裝飾光暈 -->
+            <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-sicily/20 blur-3xl pointer-events-none"></div>
+            <div class="absolute left-1/4 -bottom-24 w-80 h-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none"></div>
 
-            <div class="relative z-10">
-                <div class="flex flex-wrap items-center gap-2 mb-4">
-                    <span class="inline-flex items-center gap-1.5 bg-sicily text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+            <div class="relative z-10 space-y-6">
+                <!-- 狀態徽章列 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 bg-sicily text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow-glow">
                         <i class="fa-solid fa-ship"></i> 直達免轉車・火車上渡輪
                     </span>
-                    <span class="inline-flex items-center gap-1.5 bg-white/15 text-amber-200 text-xs font-medium px-3 py-1 rounded-full border border-white/15">
+                    <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm text-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15">
                         <i class="fa-solid fa-calendar-check"></i> 2027年6月中旬夏季改點提醒
                     </span>
-                    <span class="inline-flex items-center gap-1.5 bg-white/15 text-rose-200 text-xs font-medium px-3 py-1 rounded-full border border-white/15">
+                    <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm text-rose-200 text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15">
                         <i class="fa-solid fa-utensils"></i> 無獨立餐車
                     </span>
-                    <span class="inline-flex items-center gap-1.5 bg-white/15 text-sky-200 text-xs font-medium px-3 py-1 rounded-full border border-white/15">
+                    <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-sm text-sky-200 text-xs font-semibold px-3 py-1.5 rounded-full border border-white/15">
                         <i class="fa-solid fa-door-closed"></i> FrecciaLounge 20:45 打烊
                     </span>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-7 space-y-2">
-                        <p class="text-xs sm:text-sm uppercase tracking-widest text-sicily-light font-semibold">Trenitalia 夜行臥鋪經典路線</p>
-                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
-                            Napoli Centrale <span class="text-sicily mx-1">→</span> Taormina-Giardini
+                <!-- 標題與票卡網格 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+                    <div class="lg:col-span-6 space-y-3">
+                        <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-sicily-light font-bold">Classic Sicilian Night Train</p>
+                        <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-black tracking-tight leading-[1.2]">
+                            Napoli Centrale
+                            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sicily/20 text-sicily-light text-base mx-1.5 align-middle">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </span>
+                            Taormina-Giardini
                         </h2>
-                        <p class="text-sm sm:text-base text-slate-200 max-w-2xl leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-slate-200/90 leading-relaxed max-w-xl">
                             從義大利本土出發，凌晨整列火車直接開上渡輪橫渡墨西拿海峽（Strait of Messina），睡一覺直達西西里島山海古城陶爾米納。
                         </p>
                     </div>
 
-                    <!-- 時間摘要卡片 -->
-                    <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 grid grid-cols-3 gap-3 text-center">
-                        <div>
-                            <div class="text-[11px] text-slate-300 mb-1">出發時間</div>
-                            <div class="text-xl sm:text-2xl font-black text-white">22:37</div>
-                            <div class="text-[10px] text-amber-200 mt-0.5">部分季節 23:01</div>
-                        </div>
-                        <div class="flex flex-col items-center justify-center border-x border-white/15 px-2">
-                            <i class="fa-solid fa-moon text-sicily-light text-sm mb-1"></i>
-                            <div class="text-[11px] font-bold text-white leading-tight">約 8h10m<br>～8h20m</div>
-                            <div class="text-[10px] text-slate-300 mt-0.5">直達免轉車</div>
-                        </div>
-                        <div>
-                            <div class="text-[11px] text-slate-300 mb-1">隔日抵達</div>
-                            <div class="text-xl sm:text-2xl font-black text-white">06:47</div>
-                            <div class="text-[10px] text-emerald-200 mt-0.5">～ 06:56 抵達</div>
+                    <!-- 仿登車票卡 (Boarding Pass Style) -->
+                    <div class="lg:col-span-6 relative">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-widest text-slate-300 font-semibold pb-3 border-b border-dashed border-white/20">
+                                <span><i class="fa-solid fa-ticket text-sicily-light mr-1.5"></i>Train ICN 1955</span>
+                                <span>直達免轉車</span>
+                            </div>
+
+                            <div class="grid grid-cols-11 items-center gap-2 pt-5 pb-2">
+                                <div class="col-span-4">
+                                    <div class="text-[11px] text-slate-300 font-medium">出發 Napoli</div>
+                                    <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-0.5">22:37</div>
+                                    <div class="text-[10px] text-amber-200 font-medium mt-1">部分季節 23:01</div>
+                                </div>
+
+                                <div class="col-span-3 flex flex-col items-center justify-center px-1">
+                                    <span class="text-[10px] font-bold text-sicily-light mb-1.5">約 8h10m～20m</span>
+                                    <div class="w-full flex items-center gap-1">
+                                        <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                                        <div class="flex-1 h-[2px] border-t-2 border-dashed border-white/40"></div>
+                                        <i class="fa-solid fa-ship text-xs text-sky-300"></i>
+                                        <div class="flex-1 h-[2px] border-t-2 border-dashed border-white/40"></div>
+                                        <span class="w-2 h-2 rounded-full bg-sicily-light shrink-0"></span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-300 mt-1.5">含海上渡輪</span>
+                                </div>
+
+                                <div class="col-span-4 text-right">
+                                    <div class="text-[11px] text-slate-300 font-medium">隔日抵達 Taormina</div>
+                                    <div class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-0.5">06:47</div>
+                                    <div class="text-[10px] text-emerald-200 font-medium mt-1">～ 06:56 抵達</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- 2027 開賣提醒列 -->
-                <div class="mt-5 pt-4 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-200">
-                    <div class="flex items-start sm:items-center gap-2">
-                        <i class="fa-solid fa-bell text-sicily-light mt-0.5 sm:mt-0"></i>
+                <div class="pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-200">
+                    <div class="flex items-start sm:items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-amber-400/20 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bell text-xs"></i>
+                        </span>
                         <span><strong>開賣時間提醒：</strong>一般提前 4～6 個月放票；建議 <strong>2027 年 1 月下旬～2 月起</strong> 定期關注 Trenitalia 官網搶訂數量有限的 Superior 獨立衛浴包廂。</span>
                     </div>
                     <div class="flex flex-wrap gap-2 shrink-0">
-                        <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white text-navy font-bold text-xs px-3 py-1.5 rounded-lg hover:bg-slate-100 transition"><i class="fa-solid fa-ticket"></i>臥鋪訂位（Trenitalia 官網）</a>
-                        <a href="https://www.italiarail.com/night-trains" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/10 text-white font-bold text-xs px-3 py-1.5 rounded-lg border border-white/30 hover:bg-white/20 transition"><i class="fa-solid fa-moon"></i>夜車說明</a>
+                        <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white text-navy font-bold text-xs px-4 py-2 rounded-xl hover:bg-amber-50 shadow-sm transition">
+                            <i class="fa-solid fa-ticket text-sicily"></i> Trenitalia 官網訂位
+                        </a>
+                        <a href="https://www.italiarail.com/night-trains" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-white/10 text-white font-semibold text-xs px-4 py-2 rounded-xl border border-white/20 hover:bg-white/20 transition">
+                            <i class="fa-solid fa-moon"></i> 夜車說明
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 互動分頁切換列 + 關鍵字搜尋 -->
-        <section class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
-            <div class="flex overflow-x-auto gap-2 pb-1 md:pb-0" role="tablist" aria-label="攻略分頁">
-                <button data-tab="cabins" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+        <!-- 互動分頁切換列 + 搜尋框 -->
+        <section class="bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-2xl p-2.5 shadow-soft flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+            <div class="flex overflow-x-auto gap-1.5 pb-1 lg:pb-0" role="tablist" aria-label="攻略分頁">
+                <button data-tab="cabins" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent text-slate-600 hover:bg-slate-100 cursor-pointer">
                     <i class="fa-solid fa-bed"></i> 臥鋪與車廂服務
                 </button>
-                <button data-tab="dining" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                <button data-tab="dining" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent text-slate-600 hover:bg-slate-100 cursor-pointer">
                     <i class="fa-solid fa-mug-hot"></i> 晚間候車與餐廳
                 </button>
-                <button data-tab="luggage" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                <button data-tab="luggage" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent text-slate-600 hover:bg-slate-100 cursor-pointer">
                     <i class="fa-solid fa-suitcase-rolling"></i> 行李寄放
                 </button>
-                <button data-tab="ferry" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
-                    <i class="fa-solid fa-ferry"></i> 渡輪體驗與注意事項
+                <button data-tab="ferry" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent text-slate-600 hover:bg-slate-100 cursor-pointer">
+                    <i class="fa-solid fa-ferry"></i> 渡輪體驗與清單
                 </button>
-                <button data-tab="map" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                <button data-tab="map" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-transparent text-slate-600 hover:bg-slate-100 cursor-pointer">
                     <i class="fa-solid fa-map-location-dot text-sicily"></i> 互動地圖
                 </button>
             </div>
             <!-- 關鍵字搜尋框 -->
-            <div class="relative w-full md:w-64 shrink-0">
+            <div class="relative w-full lg:w-64 shrink-0">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input id="globalSearch" type="text" placeholder="搜尋本頁關鍵字..." class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition">
+                <input id="globalSearch" type="text" placeholder="搜尋本頁關鍵字..." class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sicily/25 focus:border-sicily transition">
                 <button id="clearSearch" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs cursor-pointer" title="清除搜尋">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -282,70 +336,94 @@
             <!-- 房型比較卡片 -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <!-- 推薦房型：Superior / Excelsior -->
-                <div class="searchable-card bg-white rounded-3xl border-2 border-sicily p-6 shadow-sm space-y-4 relative overflow-hidden">
-                    <div class="flex items-start justify-between gap-2">
+                <div class="searchable-card hover-card bg-white rounded-3xl border-2 border-sicily p-6 sm:p-7 shadow-card space-y-5 relative overflow-hidden">
+                    <div class="flex items-start justify-between gap-3">
                         <div>
-                            <span class="inline-flex items-center gap-1 bg-sicily text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                            <span class="inline-flex items-center gap-1.5 bg-sicily text-white text-[11px] font-bold px-3 py-1 rounded-full mb-2.5 shadow-sm">
                                 <i class="fa-solid fa-star"></i> 首選推薦・帶獨立衛浴
                             </span>
-                            <h4 class="text-lg font-black text-navy">Cabina Superior – Doppia</h4>
-                            <p class="text-xs text-slate-500">最高等級雙人獨立衛浴包廂（舊稱 Excelsior）</p>
+                            <h4 class="text-xl font-black text-navy tracking-tight">Cabina Superior – Doppia</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">最高等級雙人獨立衛浴包廂（舊稱 Excelsior）</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-sicily/10 text-sicily flex items-center justify-center shrink-0">
+                        <div class="w-12 h-12 rounded-2xl bg-sicily/10 text-sicily flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-shower text-xl"></i>
                         </div>
                     </div>
-                    <ul class="space-y-2.5 text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span><strong>私人獨立衛浴：</strong>包廂內直接附設馬桶、洗手台、鏡子與圓弧形淋浴間（空間較緊湊，但完全私密免排隊）。</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span><strong>雙人床鋪配置：</strong>上下舖兩張床，房門可由內部上鎖，附空調調節、220V 兩孔插座、閱讀燈、折疊小桌與衣架。</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-emerald-600 mt-1"></i><span><strong>迎賓與早餐：</strong>含迎賓飲料、隔日早晨簡易歐陸早餐（咖啡、果汁、可頌或點心）與叫醒服務。</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-triangle-exclamation text-amber-500 mt-1"></i><span><strong>貼心提醒：</strong>每班車掛載數量極少，且歐洲旅客回報淋浴間偶爾水壓不穩，建議自備濕紙巾備用。</span></li>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>私人獨立衛浴：</strong>包廂內直接附設馬桶、洗手台、鏡子與圓弧形淋浴間（空間較緊湊，但完全私密免排隊）。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>雙人床鋪配置：</strong>上下舖兩張床，房門可由內部上鎖，附空調調節、220V 兩孔插座、閱讀燈、折疊小桌與衣架。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>迎賓與早餐：</strong>含迎賓飲料、隔日早晨簡易歐陸早餐（咖啡、果汁、可頌或點心）與叫醒服務。</span>
+                        </li>
+                        <li class="flex items-start gap-3 bg-amber-50/70 border border-amber-200/70 rounded-xl p-3">
+                            <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 shrink-0"></i>
+                            <span class="text-xs sm:text-sm text-amber-900"><strong>貼心提醒：</strong>每班車掛載數量極少，且歐洲旅客回報淋浴間偶爾水壓不穩，建議自備濕紙巾備用。</span>
+                        </li>
                     </ul>
                 </div>
 
                 <!-- 次佳替代：Vagone Letto Relax -->
-                <div class="searchable-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-                    <div class="flex items-start justify-between gap-2">
+                <div class="searchable-card hover-card bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card space-y-5">
+                    <div class="flex items-start justify-between gap-3">
                         <div>
-                            <span class="inline-flex items-center gap-1 bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                            <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 text-[11px] font-bold px-3 py-1 rounded-full mb-2.5">
                                 次佳替代方案
                             </span>
-                            <h4 class="text-lg font-black text-navy">Vagone Letto Relax – Doppia</h4>
-                            <p class="text-xs text-slate-500">標準雙人臥鋪包廂（無淋浴間・共用廁所）</p>
+                            <h4 class="text-xl font-black text-navy tracking-tight">Vagone Letto Relax – Doppia</h4>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">標準雙人臥鋪包廂（無淋浴間・共用廁所）</p>
                         </div>
-                        <div class="w-11 h-11 rounded-2xl bg-slate-100 text-navy flex items-center justify-center shrink-0">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy flex items-center justify-center shrink-0">
                             <i class="fa-solid fa-bed text-xl"></i>
                         </div>
                     </div>
-                    <ul class="space-y-2.5 text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-600 mt-1"></i><span><strong>何時選擇：</strong>若查詢出發日期時發現沒有 <code>Superior / Excelsior</code> 選項，代表當天未掛載該節車廂，可改訂此房型。</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-600 mt-1"></i><span><strong>衛浴配置：</strong>包廂內設有<strong>私人洗手台與鏡子</strong>，但廁所位於車廂走廊盡頭且<strong>無淋浴間</strong>。</span></li>
-                        <li class="flex items-start gap-2.5"><i class="fa-solid fa-check text-sky-600 mt-1"></i><span><strong>備品與寢具：</strong>同樣已鋪好床單棉被枕頭，提供毛巾、簡易盥洗包與瓶裝水。</span></li>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>何時選擇：</strong>若查詢出發日期時發現沒有 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-navy font-semibold text-xs">Superior / Excelsior</code> 選項，代表當天未掛載該節車廂，可改訂此房型。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>衛浴配置：</strong>包廂內設有<strong>私人洗手台與鏡子</strong>，但廁所位於車廂走廊盡頭且<strong>無淋浴間</strong>。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-check text-[10px]"></i></span>
+                            <span><strong>備品與寢具：</strong>同樣已鋪好床單棉被枕頭，提供毛巾、簡易盥洗包與瓶裝水。</span>
+                        </li>
                     </ul>
                 </div>
             </div>
 
             <!-- 車廂服務 & 貴賓室限制 -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-                    <div class="flex items-center gap-2 text-rose-600 font-bold text-sm">
-                        <i class="fa-solid fa-utensils"></i> 無獨立餐車（Dining Car）
+                <div class="searchable-card hover-card bg-white rounded-2xl border border-slate-200 p-5 shadow-card space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-utensils"></i></span>
+                        <h5 class="font-extrabold text-navy text-sm">無獨立餐車（Dining Car）</h5>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         InterCity Notte 全系列<strong>未設置餐車</strong>，僅部分車廂有自動販賣機與隨車服務員。建議先在拿坡里車站周邊吃飽晚餐，並買好宵夜與飲用水上車。
                     </p>
                 </div>
-                <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-                    <div class="flex items-center gap-2 text-navy font-bold text-sm">
-                        <i class="fa-solid fa-crown text-amber-500"></i> Napoli FrecciaLounge 貴賓室
+                <div class="searchable-card hover-card bg-white rounded-2xl border border-slate-200 p-5 shadow-card space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-crown"></i></span>
+                        <h5 class="font-extrabold text-navy text-sm">Napoli FrecciaLounge 貴賓室</h5>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         營業時間 <strong>06:00 – 20:45</strong>（單次付費 €25）。由於夜車 <strong>22:37</strong> 發車，貴賓室會提早近 2 小時打烊，<strong>無法在最後候車時段使用</strong>。
                     </p>
                 </div>
-                <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2">
-                    <div class="flex items-center gap-2 text-navy font-bold text-sm">
-                        <i class="fa-solid fa-suitcase"></i> 行李擺放與備品
+                <div class="searchable-card hover-card bg-white rounded-2xl border border-slate-200 p-5 shadow-card space-y-2.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0"><i class="fa-solid fa-suitcase"></i></span>
+                        <h5 class="font-extrabold text-navy text-sm">行李擺放與備品</h5>
                     </div>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         大型行李箱建議平放於門上方置物架（需力氣搬運）、床底空間或走道盡頭；貴重物品請鎖進包廂並隨身保管。
@@ -360,88 +438,99 @@
 
             <!-- 篩選按鈕 -->
             <div class="flex flex-wrap items-center gap-2 no-print">
-                <span class="text-xs font-bold text-slate-500 mr-1">條件篩選：</span>
-                <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">全部顯示</button>
-                <button data-filter="late" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">營業至 22:00 後</button>
-                <button data-filter="safe" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">最安靜 / 安全推薦</button>
-                <button data-filter="takeout" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">外帶晚餐補貨</button>
+                <span class="text-xs font-bold text-slate-500 mr-1"><i class="fa-solid fa-sliders mr-1"></i>條件篩選：</span>
+                <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">全部顯示</button>
+                <button data-filter="late" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">營業至 22:00 後</button>
+                <button data-filter="safe" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">最安靜 / 安全推薦</button>
+                <button data-filter="takeout" class="filter-btn px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">外帶晚餐補貨</button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Vesuvio Roof -->
-                <div class="searchable-card dining-card bg-white rounded-2xl border-2 border-sicily p-5 shadow-sm space-y-3" data-tags="late safe">
+                <div class="searchable-card hover-card dining-card bg-white rounded-3xl border-2 border-sicily p-6 shadow-card space-y-3.5" data-tags="late safe">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="inline-block bg-sicily text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">★ 最安靜首選・隔絕廣場人潮</span>
-                            <h4 class="font-black text-navy text-base">Vesuvio Roof Bar & Restaurant</h4>
+                            <span class="inline-block bg-sicily text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">★ 最安靜首選・隔絕廣場人潮</span>
+                            <h4 class="font-black text-navy text-base sm:text-lg">Vesuvio Roof Bar & Restaurant</h4>
                         </div>
-                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg shrink-0">至 00:00</span>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-xl shrink-0">至 00:00</span>
                     </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         位於車站正對面 UNA Hotel 頂樓，搭電梯上樓即可完全隔絕加里波底廣場的喧囂。可吃晚餐或喝飲料一路休息到 <strong>22:10～22:15</strong> 再過馬路進站。
                     </p>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1"></i>P.za Giuseppe Garibaldi, 9/10</span>
-                        <button onclick="copyText('P.za Giuseppe Garibaldi, 9/10, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1.5"></i>P.za Giuseppe Garibaldi, 9/10</span>
+                        <button onclick="copyText('P.za Giuseppe Garibaldi, 9/10, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer transition"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
-<div class="flex flex-wrap gap-2 pt-1"><a href="https://www.google.com/maps/search/?api=1&query=Vesuvio%20Roof%20Bar%20%26%20Restaurant%2C%20P.za%20Giuseppe%20Garibaldi%209/10%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a><a href="https://opentable.co.uk/r/vesuvio-roof-bar-and-restaurant-by-una-cucina-napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-calendar-check"></i>OpenTable 訂位</a></div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Vesuvio%20Roof%20Bar%20%26%20Restaurant%2C%20P.za%20Giuseppe%20Garibaldi%209/10%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a>
+                        <a href="https://opentable.co.uk/r/vesuvio-roof-bar-and-restaurant-by-una-cucina-napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-calendar-check"></i>OpenTable 訂位</a>
+                    </div>
                 </div>
 
                 <!-- Chalet Ciro -->
-                <div class="searchable-card dining-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3" data-tags="late safe">
+                <div class="searchable-card hover-card dining-card bg-white rounded-3xl border border-slate-200 p-6 shadow-card space-y-3.5" data-tags="late safe">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="inline-block bg-navy text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">車站大廳內部・保全視線內</span>
-                            <h4 class="font-black text-navy text-base">Chalet Ciro - Stazione Centrale</h4>
+                            <span class="inline-block bg-navy text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">車站大廳內部・保全視線內</span>
+                            <h4 class="font-black text-navy text-base sm:text-lg">Chalet Ciro - Stazione Centrale</h4>
                         </div>
-                        <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg shrink-0">一至四 22:00 / 五至日 23:00</span>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200/60 px-2.5 py-1 rounded-xl shrink-0">一至四 22:00 / 五至日 23:00</span>
                     </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         拿坡里老字號甜點與咖啡店，環境明亮安全。可點杯飲品與特色甜點（如 Sfogliatella 或 Graffa），平日可一路坐到 22:00 準備進月台。
                     </p>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1"></i>Napoli Centrale 車站大廳內</span>
-                        <button onclick="copyText('Napoli Centrale, Piazza Giuseppe Garibaldi, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1.5"></i>Napoli Centrale 車站大廳內</span>
+                        <button onclick="copyText('Napoli Centrale, Piazza Giuseppe Garibaldi, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer transition"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
-<div class="flex flex-wrap gap-2 pt-1"><a href="https://www.google.com/maps/search/?api=1&query=Chalet%20Ciro%20Stazione%20Napoli%20Centrale%2C%20Piazza%20Giuseppe%20Garibaldi%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a><a href="https://www.visititaly.eu/places-and-tours/chalet-ciro-naples" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-globe"></i>介紹頁面</a></div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Chalet%20Ciro%20Stazione%20Napoli%20Centrale%2C%20Piazza%20Giuseppe%20Garibaldi%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a>
+                        <a href="https://www.visititaly.eu/places-and-tours/chalet-ciro-naples" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-globe"></i>介紹頁面</a>
+                    </div>
                 </div>
 
                 <!-- Napoli Centrale Caffè -->
-                <div class="searchable-card dining-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3" data-tags="late">
+                <div class="searchable-card hover-card dining-card bg-white rounded-3xl border border-slate-200 p-6 shadow-card space-y-3.5" data-tags="late">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="inline-block bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">營業至午夜</span>
-                            <h4 class="font-black text-navy text-base">Napoli Centrale Caffè</h4>
+                            <span class="inline-block bg-slate-100 text-slate-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">營業至午夜</span>
+                            <h4 class="font-black text-navy text-base sm:text-lg">Napoli Centrale Caffè</h4>
                         </div>
-                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg shrink-0">06:00 – 00:00</span>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-xl shrink-0">06:00 – 00:00</span>
                     </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         緊鄰車站正門廣場旁，是少數營業至午夜的地面層咖啡餐酒館。晚間建議<strong>僅選擇室內座位區</strong>，並將行李放在視線範圍內。
                     </p>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1"></i>P.za Giuseppe Garibaldi, 52</span>
-                        <button onclick="copyText('P.za Giuseppe Garibaldi, 52, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1.5"></i>P.za Giuseppe Garibaldi, 52</span>
+                        <button onclick="copyText('P.za Giuseppe Garibaldi, 52, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer transition"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
-<div class="flex flex-wrap gap-2 pt-1"><a href="https://www.google.com/maps/search/?api=1&query=Napoli%20Centrale%20Caff%C3%A8%2C%20P.za%20Giuseppe%20Garibaldi%2052%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a></div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Napoli%20Centrale%20Caff%C3%A8%2C%20P.za%20Giuseppe%20Garibaldi%2052%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a>
+                    </div>
                 </div>
 
                 <!-- All'Antico Vinaio -->
-                <div class="searchable-card dining-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3" data-tags="takeout">
+                <div class="searchable-card hover-card dining-card bg-white rounded-3xl border border-slate-200 p-6 shadow-card space-y-3.5" data-tags="takeout">
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1">外帶晚餐補貨</span>
-                            <h4 class="font-black text-navy text-base">All’Antico Vinaio</h4>
+                            <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-1.5">外帶晚餐補貨</span>
+                            <h4 class="font-black text-navy text-base sm:text-lg">All’Antico Vinaio</h4>
                         </div>
-                        <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg shrink-0">10:00 – 22:00</span>
+                        <span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-xl shrink-0">10:00 – 22:00</span>
                     </div>
-                    <p class="text-xs text-slate-600 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         佛羅倫斯熱門現做佛卡夏三明治名店，非常適合在 <strong>22:00 關門前</strong> 外帶上車當晚餐或宵夜，解決夜行火車沒有餐車的問題。
                     </p>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
-                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1"></i>Corso Umberto I, 28, Napoli</span>
-                        <button onclick="copyText('Corso Umberto I, 28, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
+                    <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                        <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1.5"></i>Corso Umberto I, 28, Napoli</span>
+                        <button onclick="copyText('Corso Umberto I, 28, Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer transition"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
-<div class="flex flex-wrap gap-2 pt-1"><a href="https://www.google.com/maps/search/?api=1&query=All%27Antico%20Vinaio%2C%20Corso%20Umberto%20I%2028%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a><a href="https://www.scattidigusto.it/2023/10/19/antico-vinaio-napoli-menu-prezzi-inaugurazione/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-globe"></i>菜單・介紹</a></div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=All%27Antico%20Vinaio%2C%20Corso%20Umberto%20I%2028%2C%20Napoli" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a>
+                        <a href="https://www.scattidigusto.it/2023/10/19/antico-vinaio-napoli-menu-prezzi-inaugurazione/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 hover:border-sky-200 transition"><i class="fa-solid fa-globe"></i>菜單・介紹</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -451,86 +540,89 @@
             <h3 class="print-section-title text-xl font-black"><i class="fa-solid fa-suitcase-rolling mr-2"></i>行李寄放點資訊</h3>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-
-                <!-- H22 Hotel（當天退房飯店） -->
-                <div class="searchable-card bg-white rounded-2xl border-2 border-sky-500 p-5 shadow-sm space-y-2.5">
+                <!-- H22 Hotel -->
+                <div class="searchable-card hover-card bg-white rounded-3xl border-2 border-sky-500 p-5 shadow-card space-y-3">
                     <span class="inline-block bg-sky-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">★ 6/19 退房飯店・車站對面</span>
-                    <h4 class="font-black text-navy text-sm">H22 Hotel</h4>
+                    <h4 class="font-black text-navy text-base">H22 Hotel</h4>
                     <div class="text-xs text-sky-700 font-bold"><i class="fa-regular fa-clock mr-1"></i>退房 11:00・24 小時櫃檯</div>
                     <p class="text-xs text-slate-600 leading-relaxed">入口不明顯：位在庭院式老建築內，門口只有小招牌（旅客回報在車站對面的 Galleria Garibaldi 一帶），樓層資料不一（2 樓或 3 樓，Scala E），第一次找請預留時間。多個訂房網站列有行李寄存，但官方未載明，退房時請先確認；不行再改用下方 Bounce / Kipoint。</p>
-                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+                    <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 text-xs text-slate-500">
                         <span class="truncate"><i class="fa-solid fa-location-dot text-sicily mr-1"></i>P.za Giuseppe Garibaldi, 101</span>
                         <button onclick="copyText('P.za Giuseppe Garibaldi, 101, 80142 Napoli')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
-<div class="flex flex-wrap gap-2 pt-1"><a href="https://www.google.com/maps/search/?api=1&query=40.851577%2C14.270601" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a><a href="https://www.expedia.com/Naples-Hotels-H22-Hotel.h92689637.Hotel-Information" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-slate-100 transition"><i class="fa-solid fa-globe"></i>飯店資訊頁</a></div>
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=40.851577%2C14.270601" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 transition"><i class="fa-solid fa-location-dot"></i>Google 地圖</a>
+                        <a href="https://www.expedia.com/Naples-Hotels-H22-Hotel.h92689637.Hotel-Information" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 bg-slate-50 text-sky-700 hover:bg-sky-50 transition"><i class="fa-solid fa-globe"></i>飯店資訊頁</a>
+                    </div>
                 </div>
+
                 <!-- Bounce Mercato -->
-                <div class="searchable-card bg-white rounded-2xl border-2 border-emerald-500 p-5 shadow-sm space-y-2.5">
+                <div class="searchable-card hover-card bg-white rounded-3xl border-2 border-emerald-500 p-5 shadow-card space-y-3">
                     <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">★ 最推薦・24 小時營業</span>
-                    <h4 class="font-black text-navy text-sm">Bounce Luggage Storage - Mercato</h4>
+                    <h4 class="font-black text-navy text-base">Bounce Luggage Storage - Mercato</h4>
                     <div class="text-xs text-emerald-700 font-bold"><i class="fa-regular fa-clock mr-1"></i>每日 24 小時全年無休</div>
                     <p class="text-xs text-slate-600 leading-relaxed">完全不用擔心晚間領取行李趕不上時間，配合 22:37 發車的夜行火車最有彈性。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">Corso Arnaldo Lucci, 125</span>
                         <button onclick="copyText('Corso Arnaldo Lucci, 125, 80142 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
                 </div>
 
                 <!-- Bounce Piazza Garibaldi -->
-                <div class="searchable-card bg-white rounded-2xl border-2 border-emerald-500 p-5 shadow-sm space-y-2.5">
+                <div class="searchable-card hover-card bg-white rounded-3xl border-2 border-emerald-500 p-5 shadow-card space-y-3">
                     <span class="inline-block bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">★ 推薦・營業至 23:00</span>
-                    <h4 class="font-black text-navy text-sm">Bounce - Piazza Garibaldi Area</h4>
+                    <h4 class="font-black text-navy text-base">Bounce - Piazza Garibaldi Area</h4>
                     <div class="text-xs text-emerald-700 font-bold"><i class="fa-regular fa-clock mr-1"></i>每日 08:00 – 23:00</div>
                     <p class="text-xs text-slate-600 leading-relaxed">位於加里波底廣場一樓，營業至晚上 23:00，時間上可順暢銜接夜行火車。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">P.za Giuseppe Garibaldi, 74</span>
                         <button onclick="copyText('Ground Floor, P.za Giuseppe Garibaldi, 74, 80142 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
                 </div>
 
                 <!-- Bounce Near -->
-                <div class="searchable-card bg-white rounded-2xl border border-amber-300 p-5 shadow-sm space-y-2.5">
+                <div class="searchable-card hover-card bg-white rounded-3xl border border-amber-300 p-5 shadow-card space-y-3">
                     <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">營業至 22:00・注意取件時間</span>
-                    <h4 class="font-black text-navy text-sm">Bounce - Near Napoli Centrale & Garibaldi</h4>
+                    <h4 class="font-black text-navy text-base">Bounce - Near Napoli Centrale & Garibaldi</h4>
                     <div class="text-xs text-amber-700 font-bold"><i class="fa-regular fa-clock mr-1"></i>每日 08:00 – 22:00</div>
                     <p class="text-xs text-slate-600 leading-relaxed">距離車站近，但須注意務必在 22:00 前完成取件。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">Corso Arnaldo Lucci, 161</span>
                         <button onclick="copyText('Corso Arnaldo Lucci, 161, 80142 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
                 </div>
 
                 <!-- Kipoint -->
-                <div class="searchable-card bg-white rounded-2xl border border-rose-200 p-5 shadow-sm space-y-2.5 opacity-90">
+                <div class="searchable-card hover-card bg-white rounded-3xl border border-rose-200 p-5 shadow-card space-y-3 opacity-90">
                     <span class="inline-block bg-rose-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">20:00 打烊・不適合夜車</span>
-                    <h4 class="font-black text-navy text-sm">Kipoint（官方人工寄放處）</h4>
+                    <h4 class="font-black text-navy text-base">Kipoint（官方人工寄放處）</h4>
                     <div class="text-xs text-rose-600 font-bold"><i class="fa-regular fa-clock mr-1"></i>每日 08:00 – 20:00</div>
                     <p class="text-xs text-slate-600 leading-relaxed">位於車站內部最方便，但超過 20:00 無法領取行李，趕不上 22:37 夜車。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">P.za Giuseppe Garibaldi, 1</span>
                         <button onclick="copyText('P.za Giuseppe Garibaldi, 1, 80143 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
                 </div>
 
                 <!-- Bounce Centro -->
-                <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5 opacity-80">
-                    <span class="inline-block bg-slate-400 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">較早打烊</span>
-                    <h4 class="font-black text-navy text-sm">Bounce - Centro – Napoli Centrale</h4>
+                <div class="searchable-card hover-card bg-white rounded-3xl border border-slate-200 p-5 shadow-card space-y-3 opacity-85">
+                    <span class="inline-block bg-slate-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">較早打烊</span>
+                    <h4 class="font-black text-navy text-base">Bounce - Centro – Napoli Centrale</h4>
                     <div class="text-xs text-slate-600 font-bold"><i class="fa-regular fa-clock mr-1"></i>週二公休；三至日 09:00–18:00</div>
                     <p class="text-xs text-slate-600 leading-relaxed">位於 Corso Umberto I，週一僅營業 13:00–15:30，不適合晚間取件。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">Corso Umberto I n 391/393</span>
                         <button onclick="copyText('Corso Umberto I n 391/393, 80138 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
                 </div>
 
                 <!-- Bounce Centro Storico -->
-                <div class="searchable-card bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5 opacity-80">
-                    <span class="inline-block bg-slate-400 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">距車站較遠</span>
-                    <h4 class="font-black text-navy text-sm">Bounce - Naples Centro Storico</h4>
+                <div class="searchable-card hover-card bg-white rounded-3xl border border-slate-200 p-5 shadow-card space-y-3 opacity-85">
+                    <span class="inline-block bg-slate-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">距車站較遠</span>
+                    <h4 class="font-black text-navy text-base">Bounce - Naples Centro Storico</h4>
                     <div class="text-xs text-slate-600 font-bold"><i class="fa-regular fa-clock mr-1"></i>平日 08:00/09:00 – 16:30；日至 19:00</div>
                     <p class="text-xs text-slate-600 leading-relaxed">靠近歷史中心，距離拿坡里中央車站較遠且較早打烊。</p>
-                    <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div class="flex items-center justify-between pt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
                         <span class="truncate">Piazza Museo Nazionale, 12</span>
                         <button onclick="copyText('Piazza Museo Nazionale, Galleria Principe di Napoli, 12, 80135 Napoli NA')" class="text-navy font-bold hover:text-sicily shrink-0 cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製</button>
                     </div>
@@ -544,31 +636,32 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- 左欄：渡輪流程時間軸 -->
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="searchable-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
-                        <h4 class="font-black text-navy text-base flex items-center gap-2">
-                            <i class="fa-solid fa-timeline text-sicily"></i> 火車橫渡墨西拿海峽流程
+                <div class="lg:col-span-7">
+                    <div class="searchable-card bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card space-y-6">
+                        <h4 class="font-black text-navy text-base sm:text-lg flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-sicily/15 text-sicily flex items-center justify-center"><i class="fa-solid fa-timeline text-sm"></i></span>
+                            火車橫渡墨西拿海峽流程
                         </h4>
-                        <div class="relative pl-6 border-l-2 border-sky-200 space-y-5 text-sm">
+                        <div class="relative pl-7 border-l-2 border-dashed border-sky-300 space-y-6 text-sm">
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-navy border-2 border-white shadow"></span>
-                                <div class="font-bold text-navy">22:37｜Napoli Centrale 發車</div>
-                                <p class="text-xs text-slate-600 mt-0.5">建議 20:30–21:00 前進入車站大廳，發車前 20 分鐘留意螢幕公布月台（Binario）。</p>
+                                <span class="absolute -left-[37px] top-0.5 w-4 h-4 rounded-full bg-navy border-4 border-white shadow-md"></span>
+                                <div class="font-extrabold text-navy">22:37｜Napoli Centrale 發車</div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">建議 20:30–21:00 前進入車站大廳，發車前 20 分鐘留意螢幕公布月台（Binario）。</p>
                             </div>
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-sky-500 border-2 border-white shadow"></span>
-                                <div class="font-bold text-navy">凌晨｜Villa San Giovanni 分節上船</div>
-                                <p class="text-xs text-slate-600 mt-0.5">列車將分節倒車推上渡輪甲板。您可待在包廂睡覺（行李免搬下車），亦可上甲板吹海風看日出。</p>
+                                <span class="absolute -left-[37px] top-0.5 w-4 h-4 rounded-full bg-sky-500 border-4 border-white shadow-md"></span>
+                                <div class="font-extrabold text-navy">凌晨｜Villa San Giovanni 分節上船</div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">列車將分節倒車推上渡輪甲板。您可待在包廂睡覺（行李免搬下車），亦可上甲板吹海風看日出。</p>
                             </div>
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-sky-600 border-2 border-white shadow"></span>
-                                <div class="font-bold text-navy">約 20–30 分鐘後｜Messina Centrale 下船</div>
-                                <p class="text-xs text-slate-600 mt-0.5">若選擇上甲板看海，看到船隻接近墨西拿港時務必<strong>提前回到原車廂</strong>，列車編組後不會等人。</p>
+                                <span class="absolute -left-[37px] top-0.5 w-4 h-4 rounded-full bg-sky-600 border-4 border-white shadow-md"></span>
+                                <div class="font-extrabold text-navy">約 20–30 分鐘後｜Messina Centrale 下船</div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">若選擇上甲板看海，看到船隻接近墨西拿港時務必<strong>提前回到原車廂</strong>，列車編組後不會等人。</p>
                             </div>
                             <div class="relative">
-                                <span class="absolute -left-[31px] top-0.5 w-4 h-4 rounded-full bg-emerald-600 border-2 border-white shadow"></span>
-                                <div class="font-bold text-navy">06:47–06:56｜抵達 Taormina-Giardini</div>
-                                <p class="text-xs text-slate-600 mt-0.5">車站位於山腳海邊且無貴賓室；轉乘山城陶爾米納市區請搭站外 Interbus 公車或計程車。建議預留 1–2 小時誤點緩衝。</p>
+                                <span class="absolute -left-[37px] top-0.5 w-4 h-4 rounded-full bg-emerald-600 border-4 border-white shadow-md"></span>
+                                <div class="font-extrabold text-navy">06:47–06:56｜抵達 Taormina-Giardini</div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">車站位於山腳海邊且無貴賓室；轉乘山城陶爾米納市區請搭站外 Interbus 公車或計程車。建議預留 1–2 小時誤點緩衝。</p>
                             </div>
                         </div>
                     </div>
@@ -576,38 +669,39 @@
 
                 <!-- 右欄：可勾選檢核清單 -->
                 <div class="lg:col-span-5">
-                    <div class="searchable-card bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-black text-navy text-base flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-emerald-600"></i> 預訂與搭乘檢核清單
+                    <div class="searchable-card bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-black text-navy text-base sm:text-lg flex items-center gap-2">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-list-check text-sm"></i></span>
+                                預訂與搭乘清單
                             </h4>
-                            <span id="checklistProgressText" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">0 / 6 完成</span>
+                            <span id="checklistProgressText" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-full">0 / 6 完成</span>
                         </div>
-                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                            <div id="checklistProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%;"></div>
+                        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-emerald-600 transition-all duration-300" style="width: 0%;"></div>
                         </div>
-                        <div id="checklistContainer" class="space-y-3 text-sm text-slate-700">
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                        <div id="checklistContainer" class="space-y-3 pt-1 text-sm text-slate-700">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
-                                <span>2027 年 1 月下旬～2 月起關注 Trenitalia 官網搶訂 <strong>Superior 雙人獨立衛浴包廂</strong>　<a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline whitespace-nowrap"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Trenitalia 訂位</a></span>
+                                <span>2027 年 1 月下旬～2 月起關注 Trenitalia 官網搶訂 <strong>Superior 雙人獨立衛浴包廂</strong> <a href="https://www.trenitalia.com/en.html" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:underline whitespace-nowrap"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Trenitalia 訂位</a></span>
                             </label>
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
                                 <span>確認晚間行李寄放（優先預訂 Bounce Mercato 24H 或 Piazza Garibaldi 至 23:00）</span>
                             </label>
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
                                 <span>進站前買好晚餐、宵夜與足夠的飲用水（列車無獨立餐車）</span>
                             </label>
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
                                 <span>準備濕紙巾與簡易清潔用品備用（預防淋浴間水壓不穩）</span>
                             </label>
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
                                 <span>20:30–21:00 前離開廣場，進入車站大廳或 Vesuvio Roof 休息候車</span>
                             </label>
-                            <label class="checklist-item flex items-start gap-2.5 cursor-pointer">
+                            <label class="checklist-item flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition cursor-pointer">
                                 <input type="checkbox" class="mt-1 rounded text-navy focus:ring-navy">
                                 <span>隔天抵達 Taormina-Giardini 後預留 1–2 小時誤點緩衝時間</span>
                             </label>
@@ -617,17 +711,17 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 5: 互動地圖（Google Maps 風格） ==================== -->
+        <!-- ==================== TAB 5: 互動地圖 ==================== -->
         <section id="tab-map" class="tab-content hidden space-y-4">
-            <h3 class="print-section-title text-xl font-black"><i class="fa-solid fa-map-location-dot mr-2"></i>互動地圖（Google Maps 風格）</h3>
+            <h3 class="print-section-title text-xl font-black"><i class="fa-solid fa-map-location-dot mr-2"></i>互動地圖（Google Maps）</h3>
 
             <!-- 地圖頂部切換工具列 -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex flex-wrap items-center gap-2">
-                    <button id="modeNapoli" class="map-mode-btn active inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <button id="modeNapoli" class="map-mode-btn active inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
                         <i class="fa-solid fa-location-dot"></i> 拿坡里車站周邊
                     </button>
-                    <button id="modeRoute" class="map-mode-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <button id="modeRoute" class="map-mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
                         <i class="fa-solid fa-route"></i> 列車全線與渡輪路線
                     </button>
                 </div>
@@ -635,16 +729,14 @@
                 <!-- 圖磚風格切換 -->
                 <div class="flex items-center gap-2 text-xs">
                     <span class="text-slate-500 font-medium hidden sm:inline">地圖樣式：</span>
-                    <button id="tileVoyager" class="px-3 py-1.5 rounded-lg font-bold bg-navy text-white cursor-pointer transition">街道地圖</button>
-                    <button id="tileOSM" class="px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">衛星地圖</button>
+                    <button id="tileVoyager" class="px-3.5 py-1.5 rounded-lg font-bold bg-navy text-white cursor-pointer transition">街道地圖</button>
+                    <button id="tileOSM" class="px-3.5 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">衛星地圖</button>
                 </div>
             </div>
 
             <!-- 左側清單 + 右側地圖主體 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <!-- 左側側邊欄 -->
-                <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-sm flex flex-col overflow-hidden h-[420px] lg:h-[580px]">
-                    <!-- 拿坡里分類篩選按鈕 -->
+                <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 shadow-card flex flex-col overflow-hidden h-[420px] lg:h-[580px]">
                     <div id="mapCategoryFilters" class="p-3 border-b border-slate-100 bg-slate-50/70 flex flex-wrap gap-1.5">
                         <button data-cat="all" class="map-cat-btn active px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">全部 (11)</button>
                         <button data-cat="station" class="map-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">車站 / 貴賓室</button>
@@ -652,45 +744,39 @@
                         <button data-cat="luggage" class="map-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">行李寄放</button>
                         <button data-cat="hotel" class="map-cat-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 bg-white text-slate-700 cursor-pointer transition">住宿</button>
                     </div>
-
-                    <!-- 地點清單容器 -->
-                    <div id="mapSidebarList" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 space-y-1">
-                        <!-- 由 JavaScript 動態產生 -->
-                    </div>
+                    <div id="mapSidebarList" class="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 space-y-1"></div>
                 </div>
 
-                <!-- 右側 Google 地圖容器 -->
-                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden relative h-[460px] lg:h-[580px]">
+                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden relative h-[460px] lg:h-[580px]">
                     <div id="interactiveMap" class="w-full h-full"></div>
-                    <!-- 右下角小圖例 -->
-                    <div id="mapLegend" class="absolute bottom-4 left-4 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl px-3 py-2 shadow-md text-[11px] flex flex-wrap items-center gap-3 pointer-events-none">
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-navy"></span> 車站/貴賓室</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sicily"></span> 餐廳/休息</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 晚間寄放(22點後)</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> 較早打烊</span>
-                        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> 住宿</span>
+                    <div id="mapLegend" class="absolute bottom-4 left-4 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-2xl px-3.5 py-2 shadow-md text-[11px] flex flex-wrap items-center gap-3 pointer-events-none">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-navy"></span> 車站/貴賓室</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sicily"></span> 餐廳/休息</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> 晚間寄放(22點後)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> 較早打烊</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> 住宿</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- 搜尋無結果提示 -->
-        <div id="noSearchResults" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200">
+        <div id="noSearchResults" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200 shadow-card">
             <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
-            <p class="text-slate-600 font-medium">在目前分頁中找不到符合關鍵字的項目</p>
+            <p class="text-slate-700 font-bold">在目前分頁中找不到符合關鍵字的項目</p>
             <p class="text-xs text-slate-400 mt-1">請試著切換其他分頁或清除搜尋關鍵字</p>
         </div>
     </main>
 
     <!-- 頁尾 -->
-    <footer class="bg-white border-t border-slate-200 py-5 mt-8 text-center text-xs text-slate-500 no-print">
+    <footer class="bg-white/80 border-t border-slate-200/80 py-5 mt-8 text-center text-xs text-slate-500 no-print">
         <div class="max-w-6xl mx-auto px-4">
             InterCity Notte 1955 資訊整理（班次時間與營業資訊僅供行前規劃參考，實際請以 Trenitalia 官網與現場公告為準）。
         </div>
     </footer>
 
     <!-- 複製提示 Toast -->
-    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-navy text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-white/10">
         <i class="fa-solid fa-check-circle text-emerald-400"></i>
         <span>已複製地址到剪貼簿</span>
     </div>
@@ -712,21 +798,14 @@
                 btn.classList.add('active');
 
                 tabContents.forEach(content => {
-                    if (content.id === `tab-${activeTabId}`) {
-                        content.classList.remove('hidden');
-                    } else {
-                        content.classList.add('hidden');
-                    }
+                    content.classList.toggle('hidden', content.id !== `tab-${activeTabId}`);
                 });
                 applySearch();
 
-                // 切換到「互動地圖」分頁時初始化或重新計算地圖尺寸
                 if (activeTabId === 'map') {
                     setTimeout(() => {
                         initGMap();
-                        if (map) {
-                            google.maps.event.trigger(map, 'resize');
-                        }
+                        if (map) google.maps.event.trigger(map, 'resize');
                     }, 120);
                 }
             });
@@ -734,7 +813,6 @@
 
         // ===== 2. 晚間候車與餐廳篩選 =====
         const filterBtns = document.querySelectorAll('.filter-btn');
-        const diningCards = document.querySelectorAll('.dining-card');
         let activeDiningFilter = 'all';
 
         filterBtns.forEach(btn => {
@@ -750,9 +828,7 @@
         function applySearch() {
             if (!globalSearch) return;
             const query = globalSearch.value.trim().toLowerCase();
-            if (clearSearch) {
-                clearSearch.classList.toggle('hidden', query.length === 0);
-            }
+            if (clearSearch) clearSearch.classList.toggle('hidden', query.length === 0);
 
             const activeSection = document.getElementById(`tab-${activeTabId}`);
             if (!activeSection) return;
@@ -761,15 +837,12 @@
 
             cards.forEach(card => {
                 const text = card.innerText.toLowerCase();
-                let matchesSearch = query === '' || text.includes(query);
-
-                // 如果是「晚間候車與餐廳」的卡片，同時套用條件篩選
+                const matchesSearch = query === '' || text.includes(query);
                 let matchesFilter = true;
                 if (activeTabId === 'dining' && card.classList.contains('dining-card')) {
                     const tags = (card.dataset.tags || '').split(' ');
                     matchesFilter = activeDiningFilter === 'all' || tags.includes(activeDiningFilter);
                 }
-
                 if (matchesSearch && matchesFilter) {
                     card.classList.remove('hidden');
                     visibleCount++;
@@ -779,17 +852,11 @@
             });
 
             if (noSearchResults) {
-                if (cards.length > 0 && visibleCount === 0) {
-                    noSearchResults.classList.remove('hidden');
-                } else {
-                    noSearchResults.classList.add('hidden');
-                }
+                noSearchResults.classList.toggle('hidden', !(cards.length > 0 && visibleCount === 0));
             }
         }
 
-        if (globalSearch) {
-            globalSearch.addEventListener('input', applySearch);
-        }
+        if (globalSearch) globalSearch.addEventListener('input', applySearch);
         if (clearSearch && globalSearch) {
             clearSearch.addEventListener('click', () => {
                 globalSearch.value = '';
@@ -798,7 +865,7 @@
             });
         }
 
-        // ===== 4. 預訂與搭乘檢核清單進度追蹤 (含 localStorage) =====
+        // ===== 4. 檢核清單進度追蹤 (localStorage) =====
         const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
         const progressBar = document.getElementById('checklistProgressBar');
         const progressText = document.getElementById('checklistProgressText');
@@ -810,17 +877,11 @@
             const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
             if (progressBar) progressBar.style.width = `${pct}%`;
             if (progressText) progressText.textContent = `${checked} / ${total} 完成`;
-
-            // 儲存勾選狀態
-            const state = Array.from(checkboxes).map(cb => cb.checked);
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (e) {
-                // 忽略隱私模式存儲限制
-            }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(checkboxes).map(cb => cb.checked)));
+            } catch (e) {}
         }
 
-        // 載入已儲存狀態
         try {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
             if (Array.isArray(saved)) {
@@ -833,7 +894,7 @@
         checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
         updateProgress();
 
-        // ===== 5. 複製地址功能 (相容 iframe 環境) =====
+        // ===== 5. 複製地址 =====
         function copyText(text) {
             const textarea = document.createElement('textarea');
             textarea.value = text;
@@ -844,266 +905,63 @@
             try {
                 document.execCommand('copy');
                 showToast();
-            } catch (err) {
-                console.error('複製失敗', err);
-            }
+            } catch (err) {}
             document.body.removeChild(textarea);
         }
 
         function showToast() {
             const toast = document.getElementById('toast');
             toast.classList.remove('hidden', 'copy-toast');
-            void toast.offsetWidth; // 觸發重繪
+            void toast.offsetWidth;
             toast.classList.add('copy-toast');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2200);
+            setTimeout(() => toast.classList.add('hidden'), 2200);
         }
 
         // ===== 6. 互動地圖（Google Maps） =====
         const napoliLocations = [
-            {
-                id: 'h22-hotel',
-                name: 'H22 Hotel（6/19 退房）',
-                category: 'hotel',
-                color: '#0284c7',
-                icon: 'fa-bed',
-                badge: '退房飯店',
-                hours: '退房 11:00・24 小時櫃檯',
-                address: 'P.za Giuseppe Garibaldi, 101, 80142 Napoli',
-                tip: '入口不明顯：在庭院式老建築內，門口只有小招牌，樓層資料不一（2 樓或 3 樓，Scala E）。多個訂房網站列有行李寄存，仍建議退房時先確認。',
-                lat: 40.851577,
-                lng: 14.270601,
-                searchName: 'H22 Hotel',
-                url: 'https://www.expedia.com/Naples-Hotels-H22-Hotel.h92689637.Hotel-Information',
-                urlLabel: '飯店資訊頁'
-            },
-            {
-                id: 'napoli-station',
-                name: 'Napoli Centrale 車站主體',
-                category: 'station',
-                color: '#0f2942',
-                icon: 'fa-train-subway',
-                badge: '出發車站',
-                hours: '全天開放（大廳 00:30 前有警力保全）',
-                address: 'Piazza Giuseppe Garibaldi, Napoli',
-                tip: 'InterCity Notte 1955 約 22:37 發車；21:00 後請留在室內大廳等候月台公布。',
-                lat: 40.8529,
-                lng: 14.2729
-            },
-            {
-                id: 'freccialounge',
-                name: 'FrecciaLounge 貴賓室',
-                category: 'station',
-                color: '#e11d48',
-                icon: 'fa-crown',
-                badge: '20:45 打烊・無法銜接',
-                hours: '06:00 – 20:45',
-                address: 'Napoli Centrale 高鐵月台區附近',
-                tip: '單次付費 €25；但 20:45 即打烊，比夜車發車早近 2 小時。',
-                lat: 40.8527,
-                lng: 14.2735
-            },
-            {
-                id: 'vesuvio-roof',
-                name: 'Vesuvio Roof Bar & Restaurant',
-                category: 'dining',
-                color: '#e07a5f',
-                icon: 'fa-utensils',
-                badge: '★ 最安靜推薦',
-                hours: '每日 07:00 – 00:00',
-                address: 'P.za Giuseppe Garibaldi, 9/10, Napoli',
-                tip: '位於車站對面 UNA Hotel 頂樓，完全隔絕廣場人雜，可待到 22:15 再過馬路進站。',
-                lat: 40.8520,
-                lng: 14.2707,
-                url: 'https://opentable.co.uk/r/vesuvio-roof-bar-and-restaurant-by-una-cucina-napoli',
-                urlLabel: 'OpenTable 訂位'
-            },
-            {
-                id: 'chalet-ciro',
-                name: 'Chalet Ciro - Stazione Centrale',
-                category: 'dining',
-                color: '#e07a5f',
-                icon: 'fa-mug-hot',
-                badge: '車站內部・最安全',
-                hours: '一至四 04:00–22:00；五至日 04:00–23:00',
-                address: 'Napoli Centrale 車站大廳內部',
-                tip: '環境明亮安全，推薦拿坡里甜點 Sfogliatella 與 Graffa。',
-                lat: 40.8526,
-                lng: 14.2724,
-                url: 'https://www.visititaly.eu/places-and-tours/chalet-ciro-naples',
-                urlLabel: '介紹頁面'
-            },
-            {
-                id: 'napoli-caffe',
-                name: 'Napoli Centrale Caffè',
-                category: 'dining',
-                color: '#e07a5f',
-                icon: 'fa-coffee',
-                badge: '營業至 00:00',
-                hours: '每日 06:00 – 00:00',
-                address: 'P.za Giuseppe Garibaldi, 52, Napoli',
-                tip: '位於廣場旁地面層，晚間建議僅坐室內座位區並留意行李。',
-                lat: 40.8523,
-                lng: 14.2712
-            },
-            {
-                id: 'all-antico',
-                name: 'All’Antico Vinaio',
-                category: 'dining',
-                color: '#d97706',
-                icon: 'fa-bag-shopping',
-                badge: '外帶晚餐補貨',
-                hours: '每日 10:00 – 22:00',
-                address: 'Corso Umberto I, 28, Napoli',
-                tip: '列車無餐車，建議 22:00 前外帶佛卡夏三明治上車當宵夜。',
-                lat: 40.8452,
-                lng: 14.2575,
-                geocode: true,
-                url: 'https://www.scattidigusto.it/2023/10/19/antico-vinaio-napoli-menu-prezzi-inaugurazione/',
-                urlLabel: '菜單・介紹'
-            },
-            {
-                id: 'bounce-mercato',
-                name: 'Bounce - Mercato（24H）',
-                category: 'luggage',
-                color: '#059669',
-                icon: 'fa-suitcase-rolling',
-                badge: '★ 推薦・24H',
-                hours: '每日 24 小時營業',
-                address: 'Corso Arnaldo Lucci, 125, 80142 Napoli NA',
-                tip: '全年無休 24 小時開放，配合夜行火車取件最無時間壓力。',
-                lat: 40.8495,
-                lng: 14.2732
-            },
-            {
-                id: 'bounce-garibaldi',
-                name: 'Bounce - Piazza Garibaldi Area',
-                category: 'luggage',
-                color: '#059669',
-                icon: 'fa-suitcase-rolling',
-                badge: '★ 推薦・至 23:00',
-                hours: '每日 08:00 – 23:00',
-                address: 'Ground Floor, P.za Giuseppe Garibaldi, 74, 80142 Napoli NA',
-                tip: '營業至 23:00，時間足以順暢銜接 22:37 發車。',
-                lat: 40.8518,
-                lng: 14.2698
-            },
-            {
-                id: 'bounce-near',
-                name: 'Bounce - Near Napoli Centrale & Garibaldi',
-                category: 'luggage',
-                color: '#d97706',
-                icon: 'fa-suitcase-rolling',
-                badge: '至 22:00',
-                hours: '每日 08:00 – 22:00',
-                address: 'Corso Arnaldo Lucci, 161, 80142 Napoli NA',
-                tip: '離車站近，但須注意務必在 22:00 前完成取件。',
-                lat: 40.8511,
-                lng: 14.2736
-            },
-            {
-                id: 'kipoint',
-                name: 'Kipoint（官方人工寄放）',
-                category: 'luggage',
-                color: '#e11d48',
-                icon: 'fa-box-archive',
-                badge: '20:00 打烊',
-                hours: '每日 08:00 – 20:00',
-                address: 'P.za Giuseppe Garibaldi, 1, 80143 Napoli NA',
-                tip: '位於車站內最方便，但 20:00 即打烊，趕不上夜行火車。',
-                lat: 40.8528,
-                lng: 14.2730
-            }
+            { id: 'h22-hotel', name: 'H22 Hotel（6/19 退房）', category: 'hotel', color: '#0284c7', icon: 'fa-bed', badge: '退房飯店', hours: '退房 11:00・24 小時櫃檯', address: 'P.za Giuseppe Garibaldi, 101, 80142 Napoli', tip: '入口不明顯：在庭院式老建築內，門口只有小招牌，樓層資料不一（2 樓或 3 樓，Scala E）。多個訂房網站列有行李寄存，仍建議退房時先確認。', lat: 40.851577, lng: 14.270601, searchName: 'H22 Hotel', url: 'https://www.expedia.com/Naples-Hotels-H22-Hotel.h92689637.Hotel-Information', urlLabel: '飯店資訊頁' },
+            { id: 'napoli-station', name: 'Napoli Centrale 車站主體', category: 'station', color: '#0c2238', icon: 'fa-train-subway', badge: '出發車站', hours: '全天開放（大廳 00:30 前有警力保全）', address: 'Piazza Giuseppe Garibaldi, Napoli', tip: 'InterCity Notte 1955 約 22:37 發車；21:00 後請留在室內大廳等候月台公布。', lat: 40.8529, lng: 14.2729 },
+            { id: 'freccialounge', name: 'FrecciaLounge 貴賓室', category: 'station', color: '#e11d48', icon: 'fa-crown', badge: '20:45 打烊・無法銜接', hours: '06:00 – 20:45', address: 'Napoli Centrale 高鐵月台區附近', tip: '單次付費 €25；但 20:45 即打烊，比夜車發車早近 2 小時。', lat: 40.8527, lng: 14.2735 },
+            { id: 'vesuvio-roof', name: 'Vesuvio Roof Bar & Restaurant', category: 'dining', color: '#d96b4e', icon: 'fa-utensils', badge: '★ 最安靜推薦', hours: '每日 07:00 – 00:00', address: 'P.za Giuseppe Garibaldi, 9/10, Napoli', tip: '位於車站對面 UNA Hotel 頂樓，完全隔絕廣場人雜，可待到 22:15 再過馬路進站。', lat: 40.8520, lng: 14.2707, url: 'https://opentable.co.uk/r/vesuvio-roof-bar-and-restaurant-by-una-cucina-napoli', urlLabel: 'OpenTable 訂位' },
+            { id: 'chalet-ciro', name: 'Chalet Ciro - Stazione Centrale', category: 'dining', color: '#d96b4e', icon: 'fa-mug-hot', badge: '車站內部・最安全', hours: '一至四 04:00–22:00；五至日 04:00–23:00', address: 'Napoli Centrale 車站大廳內部', tip: '環境明亮安全，推薦拿坡里甜點 Sfogliatella 與 Graffa。', lat: 40.8526, lng: 14.2724, url: 'https://www.visititaly.eu/places-and-tours/chalet-ciro-naples', urlLabel: '介紹頁面' },
+            { id: 'napoli-caffe', name: 'Napoli Centrale Caffè', category: 'dining', color: '#d96b4e', icon: 'fa-coffee', badge: '營業至 00:00', hours: '每日 06:00 – 00:00', address: 'P.za Giuseppe Garibaldi, 52, Napoli', tip: '位於廣場旁地面層，晚間建議僅坐室內座位區並留意行李。', lat: 40.8523, lng: 14.2712 },
+            { id: 'all-antico', name: 'All’Antico Vinaio', category: 'dining', color: '#d97706', icon: 'fa-bag-shopping', badge: '外帶晚餐補貨', hours: '每日 10:00 – 22:00', address: 'Corso Umberto I, 28, Napoli', tip: '列車無餐車，建議 22:00 前外帶佛卡夏三明治上車當宵夜。', lat: 40.8452, lng: 14.2575, geocode: true, url: 'https://www.scattidigusto.it/2023/10/19/antico-vinaio-napoli-menu-prezzi-inaugurazione/', urlLabel: '菜單・介紹' },
+            { id: 'bounce-mercato', name: 'Bounce - Mercato（24H）', category: 'luggage', color: '#059669', icon: 'fa-suitcase-rolling', badge: '★ 推薦・24H', hours: '每日 24 小時營業', address: 'Corso Arnaldo Lucci, 125, 80142 Napoli NA', tip: '全年無休 24 小時開放，配合夜行火車取件最無時間壓力。', lat: 40.8495, lng: 14.2732 },
+            { id: 'bounce-garibaldi', name: 'Bounce - Piazza Garibaldi Area', category: 'luggage', color: '#059669', icon: 'fa-suitcase-rolling', badge: '★ 推薦・至 23:00', hours: '每日 08:00 – 23:00', address: 'Ground Floor, P.za Giuseppe Garibaldi, 74, 80142 Napoli NA', tip: '營業至 23:00，時間足以順暢銜接 22:37 發車。', lat: 40.8518, lng: 14.2698 },
+            { id: 'bounce-near', name: 'Bounce - Near Napoli Centrale & Garibaldi', category: 'luggage', color: '#d97706', icon: 'fa-suitcase-rolling', badge: '至 22:00', hours: '每日 08:00 – 22:00', address: 'Corso Arnaldo Lucci, 161, 80142 Napoli NA', tip: '離車站近，但須注意務必在 22:00 前完成取件。', lat: 40.8511, lng: 14.2736 },
+            { id: 'kipoint', name: 'Kipoint（官方人工寄放）', category: 'luggage', color: '#e11d48', icon: 'fa-box-archive', badge: '20:00 打烊', hours: '每日 08:00 – 20:00', address: 'P.za Giuseppe Garibaldi, 1, 80143 Napoli NA', tip: '位於車站內最方便，但 20:00 即打烊，趕不上夜行火車。', lat: 40.8528, lng: 14.2730 }
         ];
 
         const routeStops = [
-            {
-                id: 'stop-napoli',
-                name: 'Napoli Centrale（出發站）',
-                badge: '22:37 發車',
-                color: '#0f2942',
-                icon: 'fa-train',
-                desc: '夜行臥鋪起點站，部分季節可能微調至 23:01 發車。',
-                address: 'Napoli Centrale, Italy',
-                lat: 40.8529,
-                lng: 14.2729
-            },
-            {
-                id: 'stop-vsg',
-                name: 'Villa San Giovanni（上渡輪站）',
-                badge: '凌晨分節上船',
-                color: '#0284c7',
-                icon: 'fa-anchor',
-                desc: '列車在此進行分節編組，逐一倒車推上渡輪甲板，行李不用搬下車。',
-                address: 'Villa San Giovanni, Italy',
-                lat: 38.2163,
-                lng: 15.6337
-            },
-            {
-                id: 'stop-messina',
-                name: 'Messina Centrale（西西里登陸）',
-                badge: '航程約 20–30 分',
-                color: '#0284c7',
-                icon: 'fa-ship',
-                desc: '橫渡墨西拿海峽抵達西西里島；若上甲板看海景，進港前務必提前回原車廂。',
-                address: 'Messina Centrale, Italy',
-                lat: 38.1856,
-                lng: 15.5601
-            },
-            {
-                id: 'stop-taormina',
-                name: 'Taormina-Giardini（抵達站）',
-                badge: '06:47–06:56 抵達',
-                color: '#059669',
-                icon: 'fa-flag-checkered',
-                desc: '車站位於山腳海邊、無貴賓室；欲前往陶爾米納山城請轉乘 Interbus 公車或計程車。',
-                address: 'Taormina-Giardini, Sicily, Italy',
-                lat: 37.8442,
-                lng: 15.2913
-            }
+            { id: 'stop-napoli', name: 'Napoli Centrale（出發站）', badge: '22:37 發車', color: '#0c2238', icon: 'fa-train', desc: '夜行臥鋪起點站，部分季節可能微調至 23:01 發車。', lat: 40.8529, lng: 14.2729 },
+            { id: 'stop-vsg', name: 'Villa San Giovanni（上渡輪站）', badge: '凌晨分節上船', color: '#0284c7', icon: 'fa-anchor', desc: '列車在此進行分節編組，逐一倒車推上渡輪甲板，行李不用搬下車。', lat: 38.2163, lng: 15.6337 },
+            { id: 'stop-messina', name: 'Messina Centrale（西西里登陸）', badge: '航程約 20–30 分', color: '#0284c7', icon: 'fa-ship', desc: '橫渡墨西拿海峽抵達西西里島；若上甲板看海景，進港前務必提前回原車廂。', lat: 38.1856, lng: 15.5601 },
+            { id: 'stop-taormina', name: 'Taormina-Giardini（抵達站）', badge: '06:47–06:56 抵達', color: '#059669', icon: 'fa-flag-checkered', desc: '車站位於山腳海邊、無貴賓室；欲前往陶爾米納山城請轉乘 Interbus 公車或計程車。', lat: 37.8442, lng: 15.2913 }
         ];
 
         const GOOGLE_MAPS_API_KEY = 'AIzaSyD2-pTpvxr-fd1JDJ-XB-xFNAdWPXmFMSw';
-
-        let map = null;
-        let infoWindow = null;
-        let currentMode = 'napoli';
-        let currentCategory = 'all';
-        let markers = [];
-        let polylines = [];
-        let gmapsReady = false;
-        let pendingInit = false;
+        let map = null, infoWindow = null, currentMode = 'napoli', currentCategory = 'all';
+        let markers = [], polylines = [], gmapsReady = false, pendingInit = false;
 
         function showMapMsg(msg) {
-            const el = document.getElementById('interactiveMap');
-            el.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#475569;font-size:14px;line-height:1.7;background:#f1f5f9">' + msg + '</div>';
+            document.getElementById('interactiveMap').innerHTML =
+                '<div style="height:100%;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#475569;font-size:14px;line-height:1.7;background:#f1f5f9">' + msg + '</div>';
         }
 
-        // 載入 Google Maps JavaScript API
         function loadGoogleMaps() {
             if (document.getElementById('gmapsScript')) return;
             const sc = document.createElement('script');
-            sc.id = 'gmapsScript';
-            sc.async = true;
-            sc.defer = true;
-            sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + GOOGLE_MAPS_API_KEY +
-                '&libraries=marker&language=zh-TW&loading=async&callback=onGoogleMapsReady';
+            sc.id = 'gmapsScript'; sc.async = true; sc.defer = true;
+            sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + GOOGLE_MAPS_API_KEY + '&libraries=marker&language=zh-TW&loading=async&callback=onGoogleMapsReady';
             sc.onerror = () => showMapMsg('Google 地圖載入失敗，請確認網路連線。');
             document.head.appendChild(sc);
         }
 
-        window.onGoogleMapsReady = function () {
-            gmapsReady = true;
-            if (pendingInit) initGMap();
-        };
-
-        // API Key 被拒（限制網域、未啟用 Maps JavaScript API、未綁定付款等）
+        window.onGoogleMapsReady = function () { gmapsReady = true; if (pendingInit) initGMap(); };
         window.gm_authFailure = function () {
             map = null;
             showMapMsg('Google 地圖金鑰驗證失敗。<br>請到 Google Cloud Console 確認：已啟用「Maps JavaScript API」、已綁定付款帳戶，且金鑰的網站限制包含目前開啟此頁的網址。');
         };
-
         loadGoogleMaps();
 
         function createPinElement(color, iconClass) {
@@ -1115,8 +973,7 @@
         function clearOverlays() {
             markers.forEach(m => { m.map = null; });
             polylines.forEach(p => p.setMap(null));
-            markers = [];
-            polylines = [];
+            markers = []; polylines = [];
             if (infoWindow) infoWindow.close();
         }
 
@@ -1130,44 +987,28 @@
         }
 
         function setMapTypeButtons(type) {
-            const on = 'px-3 py-1.5 rounded-lg font-bold bg-navy text-white cursor-pointer transition';
-            const off = 'px-3 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
+            const on = 'px-3.5 py-1.5 rounded-lg font-bold bg-navy text-white cursor-pointer transition';
+            const off = 'px-3.5 py-1.5 rounded-lg font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition';
             document.getElementById('tileVoyager').className = type === 'roadmap' ? on : off;
             document.getElementById('tileOSM').className = type === 'roadmap' ? off : on;
         }
 
         function initGMap() {
             if (map) return;
-            if (!gmapsReady) {
-                pendingInit = true;
-                showMapMsg('地圖載入中…');
-                return;
-            }
+            if (!gmapsReady) { pendingInit = true; showMapMsg('地圖載入中…'); return; }
             pendingInit = false;
             const el = document.getElementById('interactiveMap');
             el.innerHTML = '';
 
             map = new google.maps.Map(el, {
-                center: { lat: 40.8520, lng: 14.2720 },
-                zoom: 16,
-                mapId: 'DEMO_MAP_ID',
-                mapTypeControl: false,
-                streetViewControl: true,
-                fullscreenControl: true,
-                clickableIcons: true
+                center: { lat: 40.8520, lng: 14.2720 }, zoom: 16, mapId: 'DEMO_MAP_ID',
+                mapTypeControl: false, streetViewControl: true, fullscreenControl: true, clickableIcons: true
             });
             infoWindow = new google.maps.InfoWindow({ maxWidth: 280 });
 
-            document.getElementById('tileVoyager').addEventListener('click', () => {
-                map.setMapTypeId('roadmap');
-                setMapTypeButtons('roadmap');
-            });
-            document.getElementById('tileOSM').addEventListener('click', () => {
-                map.setMapTypeId('hybrid');
-                setMapTypeButtons('hybrid');
-            });
+            document.getElementById('tileVoyager').addEventListener('click', () => { map.setMapTypeId('roadmap'); setMapTypeButtons('roadmap'); });
+            document.getElementById('tileOSM').addEventListener('click', () => { map.setMapTypeId('hybrid'); setMapTypeButtons('hybrid'); });
 
-            // 模式切換
             document.getElementById('modeNapoli').addEventListener('click', () => {
                 currentMode = 'napoli';
                 document.getElementById('modeNapoli').classList.add('active');
@@ -1176,7 +1017,6 @@
                 document.getElementById('mapLegend').classList.remove('hidden');
                 renderNapoliMap();
             });
-
             document.getElementById('modeRoute').addEventListener('click', () => {
                 currentMode = 'route';
                 document.getElementById('modeRoute').classList.add('active');
@@ -1185,8 +1025,6 @@
                 document.getElementById('mapLegend').classList.add('hidden');
                 renderRouteMap();
             });
-
-            // 分類篩選按鈕
             document.querySelectorAll('.map-cat-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     currentCategory = btn.dataset.cat;
@@ -1195,7 +1033,6 @@
                     if (currentMode === 'napoli') renderNapoliMap();
                 });
             });
-
             renderNapoliMap();
         }
 
@@ -1204,7 +1041,6 @@
             clearOverlays();
             const listEl = document.getElementById('mapSidebarList');
             listEl.innerHTML = '';
-
             const filtered = napoliLocations.filter(loc => currentCategory === 'all' || loc.category === currentCategory);
             const points = [];
 
@@ -1213,13 +1049,8 @@
                 const gmapsUrl = (loc.category === 'dining')
                     ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((loc.searchName || loc.name) + ' ' + loc.address)
                     : `https://www.google.com/maps/search/?api=1&query=${loc.lat},${loc.lng}`;
-                const webLink = loc.url
-                    ? `<a href="${loc.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-globe mr-1"></i>${loc.urlLabel}</a>`
-                    : '';
-                const marker = new google.maps.marker.AdvancedMarkerElement({
-                    map, position: pos, title: loc.name,
-                    content: createPinElement(loc.color, loc.icon)
-                });
+                const webLink = loc.url ? `<a href="${loc.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-globe mr-1"></i>${loc.urlLabel}</a>` : '';
+                const marker = new google.maps.marker.AdvancedMarkerElement({ map, position: pos, title: loc.name, content: createPinElement(loc.color, loc.icon) });
                 const html = `
                     <div class="w-60 space-y-1.5">
                         <span class="inline-block text-[10px] font-bold text-white px-2 py-0.5 rounded-full" style="background:${loc.color};">${loc.badge}</span>
@@ -1228,7 +1059,7 @@
                         <p class="text-[11px] text-slate-600 leading-relaxed pt-1 border-t border-slate-100">${loc.tip}</p>
                         <div class="flex items-center justify-between gap-2 pt-1.5">
                             <button onclick="copyText('${loc.address}')" class="text-[11px] font-bold text-slate-600 hover:text-navy cursor-pointer"><i class="fa-regular fa-copy mr-1"></i>複製地址</button>
-                            <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>在 Google 地圖開啟</a>
+                            <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Google 地圖</a>
                         </div>
                         ${webLink ? `<div class="pt-1">${webLink}</div>` : ''}
                     </div>`;
@@ -1237,7 +1068,6 @@
                 markers.push(marker);
                 points.push(pos);
 
-                // 部分地點座標為估計值，用 Geocoder 校正（失敗就維持原座標）
                 if (loc.geocode && !loc._geo && google.maps.Geocoder) {
                     try {
                         new google.maps.Geocoder().geocode({ address: loc.address + ', Italia' }, (res, status) => {
@@ -1255,24 +1085,15 @@
                 const item = document.createElement('button');
                 item.className = 'w-full text-left p-3 rounded-xl hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer';
                 item.innerHTML = `
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs mt-0.5" style="background:${loc.color};">
-                        <i class="fa-solid ${loc.icon}"></i>
-                    </div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs mt-0.5 shadow-sm" style="background:${loc.color};"><i class="fa-solid ${loc.icon}"></i></div>
                     <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-1">
-                            <div class="font-bold text-navy text-xs sm:text-sm truncate">${loc.name}</div>
-                        </div>
+                        <div class="font-bold text-navy text-xs sm:text-sm truncate">${loc.name}</div>
                         <div class="text-[11px] text-slate-500 mt-0.5 truncate"><i class="fa-regular fa-clock mr-1"></i>${loc.hours}</div>
                         <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${loc.color};">${loc.badge}</span>
                     </div>`;
-                item.addEventListener('click', () => {
-                    map.panTo({ lat: loc.lat, lng: loc.lng });
-                    map.setZoom(17);
-                    open();
-                });
+                item.addEventListener('click', () => { map.panTo({ lat: loc.lat, lng: loc.lng }); map.setZoom(17); open(); });
                 listEl.appendChild(item);
             });
-
             if (points.length > 0) fitTo(points, 16);
         }
 
@@ -1281,44 +1102,23 @@
             clearOverlays();
             const listEl = document.getElementById('mapSidebarList');
             listEl.innerHTML = '';
-
             const ll = arr => arr.map(p => ({ lat: p[0], lng: p[1] }));
 
-            // 鐵路主線 (Napoli -> Villa San Giovanni)
-            polylines.push(new google.maps.Polyline({
-                map, path: ll([[40.8529, 14.2729], [40.6824, 14.7681], [39.96, 15.65], [39.35, 16.05], [38.2163, 15.6337]]),
-                strokeColor: '#0f2942', strokeWeight: 4.5, strokeOpacity: 0.9
-            }));
-
-            // 渡輪橫渡段 (Villa San Giovanni -> Messina) 藍色虛線
-            polylines.push(new google.maps.Polyline({
-                map, path: ll([[38.2163, 15.6337], [38.1856, 15.5601]]),
-                strokeColor: '#0284c7', strokeOpacity: 0,
-                icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.95, strokeColor: '#0284c7', scale: 3 }, offset: '0', repeat: '14px' }]
-            }));
-
-            // 西西里鐵路段 (Messina -> Taormina-Giardini)
-            polylines.push(new google.maps.Polyline({
-                map, path: ll([[38.1856, 15.5601], [37.98, 15.42], [37.8442, 15.2913]]),
-                strokeColor: '#e07a5f', strokeWeight: 4.5, strokeOpacity: 0.95
-            }));
+            polylines.push(new google.maps.Polyline({ map, path: ll([[40.8529, 14.2729], [40.6824, 14.7681], [39.96, 15.65], [39.35, 16.05], [38.2163, 15.6337]]), strokeColor: '#0c2238', strokeWeight: 4.5, strokeOpacity: 0.9 }));
+            polylines.push(new google.maps.Polyline({ map, path: ll([[38.2163, 15.6337], [38.1856, 15.5601]]), strokeColor: '#0284c7', strokeOpacity: 0, icons: [{ icon: { path: 'M 0,-1 0,1', strokeOpacity: 0.95, strokeColor: '#0284c7', scale: 3 }, offset: '0', repeat: '14px' }] }));
+            polylines.push(new google.maps.Polyline({ map, path: ll([[38.1856, 15.5601], [37.98, 15.42], [37.8442, 15.2913]]), strokeColor: '#d96b4e', strokeWeight: 4.5, strokeOpacity: 0.95 }));
 
             const points = [];
             routeStops.forEach(stop => {
                 const pos = { lat: stop.lat, lng: stop.lng };
                 const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}`;
-                const marker = new google.maps.marker.AdvancedMarkerElement({
-                    map, position: pos, title: stop.name,
-                    content: createPinElement(stop.color, stop.icon)
-                });
+                const marker = new google.maps.marker.AdvancedMarkerElement({ map, position: pos, title: stop.name, content: createPinElement(stop.color, stop.icon) });
                 const html = `
                     <div class="w-56 space-y-1.5">
                         <span class="inline-block text-[10px] font-bold text-white px-2 py-0.5 rounded-full" style="background:${stop.color};">${stop.badge}</span>
                         <div class="font-bold text-navy text-sm leading-snug">${stop.name}</div>
                         <p class="text-[11px] text-slate-600 leading-relaxed">${stop.desc}</p>
-                        <div class="pt-1">
-                            <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>在 Google 地圖開啟</a>
-                        </div>
+                        <div class="pt-1"><a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>在 Google 地圖開啟</a></div>
                     </div>`;
                 const open = () => { infoWindow.setContent(html); infoWindow.open({ anchor: marker, map }); };
                 marker.addListener('click', open);
@@ -1328,22 +1128,15 @@
                 const item = document.createElement('button');
                 item.className = 'w-full text-left p-3 rounded-xl hover:bg-slate-50 transition flex items-start gap-3 cursor-pointer';
                 item.innerHTML = `
-                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs mt-0.5" style="background:${stop.color};">
-                        <i class="fa-solid ${stop.icon}"></i>
-                    </div>
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs mt-0.5 shadow-sm" style="background:${stop.color};"><i class="fa-solid ${stop.icon}"></i></div>
                     <div class="min-w-0 flex-1">
                         <div class="font-bold text-navy text-xs sm:text-sm">${stop.name}</div>
                         <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${stop.color};">${stop.badge}</span>
                         <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${stop.desc}</p>
                     </div>`;
-                item.addEventListener('click', () => {
-                    map.panTo(pos);
-                    map.setZoom(12);
-                    open();
-                });
+                item.addEventListener('click', () => { map.panTo(pos); map.setZoom(12); open(); });
                 listEl.appendChild(item);
             });
-
             fitTo(points);
         }
     </script>
